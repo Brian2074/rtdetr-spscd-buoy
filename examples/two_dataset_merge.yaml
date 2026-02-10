@@ -1,0 +1,100 @@
+# Two Dataset Merge Example
+# 雙資料集合併範例 - 展示更多過濾和映射功能
+
+experiment:
+  name: "two_dataset_merge_example"
+  description: "Merge two datasets with filtering and class remapping"
+  author: "Your Name"
+  date: "2025-12-10"
+
+datasets:
+  # 主要資料集 - 保留所有資料
+  primary:
+    name: "Dataset A"
+    path: "username/dataset_a"
+    keep_all: true
+    classes:
+      - "Cat"
+      - "Dog"
+      - "Bird"
+      - "Fish"
+      - "Horse"
+
+  # 次要資料集 - 需要過濾和映射
+  secondary:
+    name: "Dataset B"
+    path: "username/dataset_b"
+    
+    # 過濾設定
+    filter:
+      mode: "include"                   # include: 只保留符合條件的
+      target_classes: [2, 3]            # 必須包含這些類別之一
+      exclude_classes: [5, 6]           # 排除包含這些類別的圖片
+      require_target: true              # 必須包含 target_classes
+    
+    classes:
+      - "Animal Type 1"
+      - "Animal Type 2"
+      - "Rabbit"                        # -> 對應到 primary 的類別
+      - "Hamster"                       # -> 對應到 primary 的類別
+      - "Snake"
+      - "Person"                        # 會被排除
+      - "Background"                    # 會被排除
+    
+    # 類別映射：secondary class_id -> unified class_id
+    class_mapping:
+      0: 0    # Animal Type 1 -> Cat
+      1: 1    # Animal Type 2 -> Dog
+      2: 5    # Rabbit -> Horse (新增到 unified)
+      3: 6    # Hamster -> Hamster (新增到 unified)
+      4: 3    # Snake -> Fish
+
+# 合併後的統一類別系統
+unified_classes:
+  - "Cat"           # 0 - from primary
+  - "Dog"           # 1 - from primary
+  - "Bird"          # 2 - from primary
+  - "Fish"          # 3 - from primary
+  - "Horse"         # 4 - from primary
+  - "Rabbit"        # 5 - new from secondary
+  - "Hamster"       # 6 - new from secondary
+
+output:
+  merged_dataset: "merged_ab_dataset"
+  yolo_dataset: "merged_ab_yolo"
+  classes_file: "data/merged_ab_classes.txt"
+
+training:
+  model: "rtdetr-l.pt"
+  epochs: 200
+  batch_size: 4
+  image_size: 640
+  
+  learning_rate:
+    initial: 0.0001
+    final_ratio: 0.01
+  
+  patience: 40
+  save_period: 10
+  
+  # 定期驗證
+  val_period: 5                         # 每 5 個 epoch 驗證
+  
+  device: "0"
+  workers: 8
+  
+  project: "runs/rtdetr"
+  run_name: "merged_ab_200epochs"
+  
+  # HuggingFace 整合
+  huggingface:
+    enabled: false                      # 設為 true 啟用
+    repo_id: "username/merged-ab-model"
+    push_period: 20
+    private: false
+    # Token 從環境變數 HUGGINGFACE_TOKEN 自動讀取
+
+inference:
+  confidence: 0.3
+  iou: 0.5
+  image_size: 640

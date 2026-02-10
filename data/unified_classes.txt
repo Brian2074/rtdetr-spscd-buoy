@@ -1,0 +1,16 @@
+Small Craft
+Small Fishing Boat
+Small Passenger Ship
+Fishing Trawler
+Large Passenger Ship
+Sailing Boat
+Speed Craft
+Motorboat
+Pleasure Yacht
+Medium Ferry
+Large Ferry
+High Speed Craft
+Buoy
+Swimming person
+Flying bird/plane
+Other

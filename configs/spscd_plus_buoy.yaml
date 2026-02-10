@@ -1,0 +1,120 @@
+# SPSCD + SMD Buoy Experiment Configuration
+# SPSCD 與 SMD Buoy 合併實驗配置
+
+# ==================== Experiment Info ====================
+experiment:
+  name: "spscd_plus_buoy"
+  description: "Merge SPSCD dataset with SMD Buoy data for ship detection"
+  author: "ARG-NCTU"
+  date: "2025-12-10"
+
+# ==================== Dataset Configuration ====================
+datasets:
+  # SPSCD 資料集（保留全部 12 類船隻）
+  primary:
+    name: "SPSCD"
+    path: "ARG-NCTU/Split_Port_Ship_Classification_Dataset_coco"
+    keep_all: true
+    classes:
+      - "Small Craft"
+      - "Small Fishing Boat"
+      - "Small Passenger Ship"
+      - "Fishing Trawler"
+      - "Large Passenger Ship"
+      - "Sailing Boat"
+      - "Speed Craft"
+      - "Motorboat"
+      - "Pleasure Yacht"
+      - "Medium Ferry"
+      - "Large Ferry"
+      - "High Speed Craft"
+  
+  # SMD 資料集（只保留有 Buoy 的圖片）
+  secondary:
+    name: "SMD"
+    path: "ARG-NCTU/Singapore_Maritime_Dataset_coco"
+    filter:
+      mode: "include"
+      target_classes: ["Buoy"]           # Buoy (使用類別名稱)
+      exclude_classes: ["Swimming person", "Flying bird/plane", "Other"]  # 排除類別
+      require_target: true              # 必須包含 Buoy
+    classes:
+      - "Ferry"
+      - "Buoy"
+      - "Vessel/ship"
+      - "Speed boat"
+      - "Boat"
+      - "Kayak"
+      - "Sail boat"
+      - "Swimming person"
+      - "Flying bird/plane"
+      - "Other"
+    
+    # SMD -> SPSCD 類別映射
+    class_mapping:
+      0: 9    # Ferry -> Medium Ferry
+      1: 12   # Buoy -> Buoy (新類別)
+      2: 4    # Vessel/ship -> Large Passenger Ship
+      3: 11   # Speed boat -> High Speed Craft
+      4: 1    # Boat -> Small Fishing Boat
+      5: 0    # Kayak -> Small Craft
+      6: 5    # Sail boat -> Sailing Boat
+
+# ==================== Unified Classes ====================
+unified_classes:
+  - "Small Craft"
+  - "Small Fishing Boat"
+  - "Small Passenger Ship"
+  - "Fishing Trawler"
+  - "Large Passenger Ship"
+  - "Sailing Boat"
+  - "Speed Craft"
+  - "Motorboat"
+  - "Pleasure Yacht"
+  - "Medium Ferry"
+  - "Large Ferry"
+  - "High Speed Craft"
+  - "Buoy"
+
+# ==================== Output Configuration ====================
+output:
+  merged_dataset: "spscd_plus_buoy"
+  yolo_dataset: "spscd_plus_buoy_yolo"
+  classes_file: "data/spscd_plus_buoy_classes.txt"
+
+# ==================== Training Configuration ====================
+training:
+  model: "rtdetr-l.pt"
+  epochs: 300
+  batch_size: 8
+  image_size: 1280
+  
+  learning_rate:
+    initial: 0.0001
+    final_ratio: 0.01
+  
+  patience: 50
+  save_period: 10
+  
+  # 定期驗證
+  val_period: 5                         # 每 5 個 epoch 執行驗證
+  
+  device: "0"
+  workers: 8
+  
+  project: "runs/rtdetr"
+  run_name: "spscd_plus_buoy_1280_300epochs"
+  
+  # HuggingFace 整合 (預設停用，需要時啟用)
+  huggingface:
+    enabled: false                      # 設為 true 啟用
+    repo_id: "ARG-NCTU/rtdetr-spscd-buoy-300epochs"
+    push_period: 20                     # 每 20 個 epoch 推送
+    private: false
+    # Note: Token 自動從 HUGGINGFACE_TOKEN 環境變數讀取
+
+# ==================== Inference Configuration ====================
+inference:
+  confidence: 0.25
+  iou: 0.45
+  image_size: 1280

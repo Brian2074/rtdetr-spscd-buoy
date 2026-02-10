@@ -1,0 +1,71 @@
+# SPSCD Only Dataset Configuration
+# SPSCD 獨立資料集配置
+
+# ==================== Experiment Info ====================
+experiment:
+  name: "smd_13cls_yolo"
+  description: "SMD dataset with 13 classes"
+  author: "ARG-NCTU"
+  date: "2025-12-31"
+
+# ==================== Dataset Configuration ====================
+datasets:
+  # SMD 資料集（保留全部 13 類船隻）
+  primary:
+    name: "SMD"
+    path: "ARG-NCTU/SMD_13cls_yolo"
+    keep_all: true
+    classes:
+      - "Small Craft"
+      - "Small Fishing Boat"
+      - "Small Passenger Ship"
+      - "Fishing Trawler"
+      - "Large Passenger Ship"
+      - "Sailing Boat"
+      - "Speed Craft"
+      - "Motorboat"
+      - "Pleasure Yacht"
+      - "Medium Ferry"
+      - "Large Ferry"
+      - "High Speed Craft"
+      - "Buoy"
+
+# ==================== Unified Classes ====================
+unified_classes:
+  - "Small Craft"
+  - "Small Fishing Boat"
+  - "Small Passenger Ship"
+  - "Fishing Trawler"
+  - "Large Passenger Ship"
+  - "Sailing Boat"
+  - "Speed Craft"
+  - "Motorboat"
+  - "Pleasure Yacht"
+  - "Medium Ferry"
+  - "Large Ferry"
+  - "High Speed Craft"
+  - "Buoy"
+
+# ==================== Output Configuration ====================
+output:
+  merged_dataset: "smd_13cls"
+  yolo_dataset: "smd_13cls_yolo"
+  classes_file: "data/smd_13cls_classes.txt"
+
+# ==================== Training Configuration ====================
+training:
+  model: "rtdetr-l.pt"
+  epochs: 100
+  batch_size: 8
+  image_size: 1280
+  workers: 16
+  
+  learning_rate:
+    initial: 0.0001
+    final_ratio: 0.01
+  
+  patience: 50
+  save_period: 10
+  
+  # Mixed precision
+  amp: true

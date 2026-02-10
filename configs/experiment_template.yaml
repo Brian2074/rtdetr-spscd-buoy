@@ -1,0 +1,105 @@
+# RT-DETR Dataset Merge and Training Configuration Template
+# 實驗配置檔模板
+
+# ==================== Experiment Info ====================
+experiment:
+  name: "my_experiment"                # 實驗名稱
+  description: "Description of experiment"  # 實驗描述
+  author: "Your Name"                  # 作者
+  date: "2025-12-10"                   # 日期
+
+# ==================== Dataset Configuration ====================
+datasets:
+  # 主要資料集（保留全部資料）
+  primary:
+    name: "Primary Dataset"
+    path: "ARG-NCTU/primary_dataset"   # HuggingFace Hub ID 或本地路徑
+    keep_all: true                      # 是否保留全部資料
+    classes:                            # 原始類別定義
+      - "Class 0"
+      - "Class 1"
+      - "Class 2"
+  
+  # 次要資料集（需要過濾和映射）
+  secondary:
+    name: "Secondary Dataset"
+    path: "ARG-NCTU/secondary_dataset"
+    filter:
+      mode: "include"                   # include: 只保留特定類別, exclude: 排除特定類別
+      target_classes: [1]               # 目標類別 ID（例如：只要包含 Buoy）
+      exclude_classes: [7, 8, 9]        # 要排除的類別 ID
+      require_target: true              # 是否必須包含 target_classes 中的至少一個類別
+    classes:                            # 原始類別定義
+      - "Class A"
+      - "Class B"
+      - "Class C"
+    
+    # 類別映射：secondary -> unified
+    class_mapping:
+      0: 9    # Secondary Class A -> Unified Class 9
+      1: 12   # Secondary Class B -> Unified Class 12（新類別）
+      2: 4    # Secondary Class C -> Unified Class 4
+
+# ==================== Unified Classes ====================
+# 合併後的統一類別系統
+unified_classes:
+  - "Unified Class 0"
+  - "Unified Class 1"
+  - "Unified Class 2"
+  - "Unified Class 3"
+  - "Unified Class 4"
+  - "Unified Class 5"
+  - "Unified Class 6"
+  - "Unified Class 7"
+  - "Unified Class 8"
+  - "Unified Class 9"
+  - "Unified Class 10"
+  - "Unified Class 11"
+  - "Unified Class 12"  # 新增類別
+
+# ==================== Output Configuration ====================
+output:
+  merged_dataset: "merged_dataset"      # 合併後的資料集路徑
+  yolo_dataset: "merged_dataset_yolo"   # YOLO 格式資料集路徑
+  classes_file: "data/classes.txt"      # 類別檔案路徑
+
+# ==================== Training Configuration ====================
+training:
+  model: "rtdetr-l.pt"                  # 模型變體 (rtdetr-l.pt, rtdetr-x.pt)
+  epochs: 300                           # 訓練輪數
+  batch_size: 4                         # Batch size
+  image_size: 640                       # 輸入影像大小
+  
+  # 學習率設定
+  learning_rate:
+    initial: 0.0001                     # 初始學習率
+    final_ratio: 0.01                   # 最終學習率比例
+  
+  # Early stopping 和 checkpoint
+  patience: 50                          # Early stopping patience
+  save_period: 10                       # 儲存 checkpoint 間隔
+  
+  # 定期驗證
+  val_period: 5                         # 每 N 個 epoch 執行驗證 (0 為停用)
+  
+  # 硬體設定
+  device: "0"                           # CUDA device (0, 1, 2, etc. or cpu)
+  workers: 8                            # Data loading workers
+  
+  # 輸出設定
+  project: "runs/rtdetr"                # 專案輸出資料夾
+  run_name: "experiment_run"            # 執行名稱
+  
+  # HuggingFace 整合
+  huggingface:
+    enabled: false                      # 是否啟用 HuggingFace 推送
+    repo_id: "username/repo-name"       # HuggingFace 儲存庫 ID
+    push_period: 10                     # 每 N 個 epoch 推送一次
+    private: false                      # 是否為私有儲存庫
+    # Note: Token 自動從 HUGGINGFACE_TOKEN 環境變數讀取（已設定在 ~/.bashrc）
+
+# ==================== Inference Configuration ====================
+inference:
+  confidence: 0.25                      # 信心度閾值
+  iou: 0.45                             # NMS IoU 閾值
+  image_size: 640                       # 推論影像大小

@@ -1,0 +1,25 @@
+# Fine-tuning Dataset Configuration
+# Training: smd_buoy_only (只有 266 張 Buoy 數據，測試小樣本增量學習)
+# Validation: spscd_only (只有 12 類，用於檢測 catastrophic forgetting)
+
+path: /home/jetseaai/rtdetr_spscd_buoy
+train: smd_13cls_yolo/images/train
+val: spscd_only_yolo/validation/images
+test: spscd_plus_buoy_yolo/test/images
+
+nc: 13
+
+names:
+- Small Craft
+- Small Fishing Boat
+- Small Passenger Ship
+- Fishing Trawler
+- Large Passenger Ship
+- Sailing Boat
+- Speed Craft
+- Motorboat
+- Pleasure Yacht
+- Medium Ferry
+- Large Ferry
+- High Speed Craft
+- Buoy

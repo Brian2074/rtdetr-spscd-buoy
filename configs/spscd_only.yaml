@@ -1,0 +1,69 @@
+# SPSCD Only Dataset Configuration
+# SPSCD 獨立資料集配置
+
+# ==================== Experiment Info ====================
+experiment:
+  name: "spscd_only"
+  description: "SPSCD dataset only - 12 ship classes"
+  author: "ARG-NCTU"
+  date: "2025-12-22"
+
+# ==================== Dataset Configuration ====================
+datasets:
+  # SPSCD 資料集（保留全部 12 類船隻）
+  primary:
+    name: "SPSCD"
+    path: "ARG-NCTU/Split_Port_Ship_Classification_Dataset_coco"
+    keep_all: true
+    classes:
+      - "Small Craft"
+      - "Small Fishing Boat"
+      - "Small Passenger Ship"
+      - "Fishing Trawler"
+      - "Large Passenger Ship"
+      - "Sailing Boat"
+      - "Speed Craft"
+      - "Motorboat"
+      - "Pleasure Yacht"
+      - "Medium Ferry"
+      - "Large Ferry"
+      - "High Speed Craft"
+
+# ==================== Unified Classes ====================
+unified_classes:
+  - "Small Craft"
+  - "Small Fishing Boat"
+  - "Small Passenger Ship"
+  - "Fishing Trawler"
+  - "Large Passenger Ship"
+  - "Sailing Boat"
+  - "Speed Craft"
+  - "Motorboat"
+  - "Pleasure Yacht"
+  - "Medium Ferry"
+  - "Large Ferry"
+  - "High Speed Craft"
+
+# ==================== Output Configuration ====================
+output:
+  merged_dataset: "spscd_only"
+  yolo_dataset: "spscd_only_yolo"
+  classes_file: "data/spscd_only_classes.txt"
+
+# ==================== Training Configuration ====================
+training:
+  model: "rtdetr-l.pt"
+  epochs: 100
+  batch_size: 8
+  image_size: 1280
+  workers: 16
+  
+  learning_rate:
+    initial: 0.0001
+    final_ratio: 0.01
+  
+  patience: 50
+  save_period: 10
+  
+  # Mixed precision
+  amp: true

@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# Datasets (converted YOLO format)
+spscd_plus_buoy/
+spscd_plus_buoy_yolo/
+spscd_only/
+spscd_only_yolo/
+smd_buoy_only/
+smd_buoy_only_yolo/
+smd_13cls_yolo/
+*.arrow
+*.parquet
+images/
+
+# Training outputs
+runs/
+weights/
+*.pt
+*.pth
+*.onnx
+
+# Pre-trained models (comment out if you want to include)
+rtdetr-l.pt
+rtdetr-x.pt
+yolo11n.pt
+
+# Logs
+*.log
+wandb/
+lightning_logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+
+# HuggingFace
+.huggingface/
+*.hf
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Environment secrets
+.env
+.env.local
+
+# Test outputs
+test_output/
+debug/

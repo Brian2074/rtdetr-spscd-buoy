@@ -1,0 +1,69 @@
+# Simple Single Dataset Training Example
+# 單一資料集訓練範例
+
+experiment:
+  name: "single_dataset_example"
+  description: "Train RT-DETR on a single dataset without merging"
+  author: "Your Name"
+  date: "2025-12-10"
+
+datasets:
+  primary:
+    name: "My Dataset"
+    path: "username/my_dataset"        # HuggingFace Hub ID 或本地路徑
+    keep_all: true
+    classes:
+      - "Person"
+      - "Car"
+      - "Bicycle"
+      - "Motorcycle"
+      - "Bus"
+      - "Truck"
+
+unified_classes:
+  - "Person"
+  - "Car"
+  - "Bicycle"
+  - "Motorcycle"
+  - "Bus"
+  - "Truck"
+
+output:
+  merged_dataset: "my_dataset_processed"
+  yolo_dataset: "my_dataset_yolo"
+  classes_file: "data/my_classes.txt"
+
+training:
+  model: "rtdetr-l.pt"
+  epochs: 100
+  batch_size: 8
+  image_size: 640
+  
+  learning_rate:
+    initial: 0.0001
+    final_ratio: 0.01
+  
+  patience: 30
+  save_period: 10
+  
+  # 定期驗證
+  val_period: 5                         # 每 5 個 epoch 驗證
+  
+  device: "0"
+  workers: 8
+  
+  project: "runs/rtdetr"
+  run_name: "my_dataset_100epochs"
+  
+  # HuggingFace 整合（可選）
+  huggingface:
+    enabled: false                      # 設為 true 啟用
+    repo_id: "username/my-dataset-model"
+    push_period: 10
+    private: false
+    # Token 從環境變數 HUGGINGFACE_TOKEN 自動讀取
+
+inference:
+  confidence: 0.25
+  iou: 0.45
+  image_size: 640
