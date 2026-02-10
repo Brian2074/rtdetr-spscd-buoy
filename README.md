@@ -16,7 +16,7 @@
 
 ### 類別對應關係
 
-參考 `CATEGORY_MAPPING.md` 查看完整的類別對應表。
+參考 [docs/CATEGORY_MAPPING.md](docs/CATEGORY_MAPPING.md) 查看完整的類別對應表。
 
 #### SMD → SPSCD 類別映射：
 - Ferry → Medium Ferry (Cat. ID 9)
@@ -82,7 +82,7 @@ python3 convert_to_yolo_format.py \
     --classes data/spscd_plus_buoy_classes.txt
 
 # 3. 訓練模型
-./train.sh
+./scripts/train.sh
 ```
 
 #### 方法 2: 舊版分步執行
@@ -102,8 +102,8 @@ python3 convert_to_yolo_format.py \
 
 **步驟 3: 訓練 RT-DETR（使用訓練腳本）**
 ```bash
-# 編輯 train.sh 調整參數，然後執行
-./train.sh
+# 編輯 scripts/train.sh 調整參數，然後執行
+./scripts/train.sh
 
 # 或直接使用 Python 命令
 python3 train_rtdetr.py \
@@ -133,8 +133,15 @@ python inference_rtdetr.py \
 ```
 rtdetr_spscd_buoy/
 ├── README.md                          # 本說明文件
-├── CATEGORY_MAPPING.md                # 類別對應詳細說明
 ├── requirements_rtdetr.txt            # Python 依賴套件
+├── docs/                              # 文檔目錄
+│   ├── CATEGORY_MAPPING.md            # 類別對應詳細說明
+│   ├── QUICKSTART.md                  # 快速開始指南
+│   └── HUGGINGFACE_GUIDE.md           # HuggingFace 整合說明
+├── scripts/                           # 腳本目錄
+│   ├── train.sh                       # 訓練腳本
+│   ├── validate.sh                    # 驗證腳本
+│   └── finetune.sh                    # 微調腳本
 ├── configs/
 │   └── spscd_plus_buoy.yaml          # 資料集合併配置（YAML 驅動）
 ├── data/
@@ -143,7 +150,6 @@ rtdetr_spscd_buoy/
 ├── merge_datasets.py                 # 通用資料集合併工具（YAML 配置）
 ├── convert_to_yolo_format.py         # HuggingFace → YOLO 格式轉換
 ├── train_rtdetr.py                   # RT-DETR 訓練主程式
-├── train.sh                          # 訓練腳本（可編輯參數）
 ├── inference_rtdetr.py               # RT-DETR 推論主程式
 └── runs/                             # 訓練輸出目錄
     └── rtdetr/
@@ -160,7 +166,7 @@ rtdetr_spscd_buoy/
 
 ### train.sh 腳本參數
 
-編輯 `train.sh` 調整以下參數：
+編輯 [scripts/train.sh](scripts/train.sh) 調整以下參數：
 
 ```bash
 # 模型配置
@@ -300,10 +306,10 @@ python inference_rtdetr.py \
 
 ```bash
 # 運行相同的訓練命令，會自動詢問是否恢復
-./train.sh
+./scripts/train.sh
 
 # 或強制恢復
-./train.sh  # 在 train.sh 中設置 RESUME="--resume"
+./scripts/train.sh  # 在 train.sh 中設置 RESUME="--resume"
 ```
 
 ## 🐛 常見問題
@@ -312,13 +318,13 @@ python inference_rtdetr.py \
 減少 batch size 或圖片尺寸：
 ```bash
 # 方法 1: 減少 batch size
-BATCH=2 ./train.sh
+BATCH=2 ./scripts/train.sh
 
 # 方法 2: 減少圖片尺寸
-IMGSZ=640 ./train.sh
+IMGSZ=640 ./scripts/train.sh
 
 # 方法 3: 兩者都調整
-BATCH=2 IMGSZ=640 ./train.sh
+BATCH=2 IMGSZ=640 ./scripts/train.sh
 ```
 
 ### 2. 圖片尺寸警告
@@ -357,7 +363,7 @@ python merge_datasets.py --config configs/spscd_plus_buoy.yaml
 ls -la runs/rtdetr/spscd_buoy_joint_1280_b4_e100/weights/last.pt
 
 # 使用絕對路徑
-RESUME="/home/jetseaai/rtdetr_spscd_buoy/runs/rtdetr/spscd_buoy_joint_1280_b4_e100/weights/last.pt" ./train.sh
+RESUME="/home/jetseaai/rtdetr_spscd_buoy/runs/rtdetr/spscd_buoy_joint_1280_b4_e100/weights/last.pt" ./scripts/train.sh
 ```
 
 ### 7. Buoy 類別無資料
